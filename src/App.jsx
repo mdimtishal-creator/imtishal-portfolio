@@ -5,39 +5,22 @@ const data = {
   role: "Frontend Developer & Web App Builder",
   heroTitle: "I Build Real-Time Web Apps That Solve Real Business Problems.",
   heroSubtitle: "From custom dashboards to automated tracking systems — I turn complex operational challenges into clean, fast, and user-friendly web applications using React, Supabase, and Cloudflare.",
-  about: "I combine hands-on operational experience with modern web development to build tools that actually work in the real world. I don't just write code; I solve problems. Whether it's tracking daily operations, managing data in real-time, or automating reports, I deliver complete, production-ready solutions.",
+  about: "I combine hands-on operational experience with modern web development to build tools that actually work in the real world. I don't just write code; I solve problems.",
   location: "Doha, Qatar",
   email: "mohdimtishal@gmail.com",
   phone: "+974 72194681",
   whatsapp: "97472194681",
   github: "https://github.com/mdimtishal-creator",
   linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
-  photo: "/profile.jpg.png", // Yahan apni photo ka path
-  heroGraphic: "/hero-tech.png", // Yahan AI se banaya hua tech logo/laptop ka pic
-  
+  photo: "/profile.jpg", // GitHub public folder mein file ka naam check kar lena
+
   services: [
-    { 
-      title: "Custom Web Apps", 
-      desc: "End-to-end web applications built for your specific business needs using modern tech stacks.",
-      icon: "⚡" 
-    },
-    { 
-      title: "Real-Time Dashboards", 
-      desc: "Live data tracking, status updates, and reporting systems that keep your team synced.",
-      icon: "📊" 
-    },
-    { 
-      title: "Operations Automation", 
-      desc: "Replace manual registers and WhatsApp logs with smart, automated digital workflows.",
-      icon: "🔄" 
-    }
+    { title: "Custom Web Apps", desc: "End-to-end web applications built for your specific business needs using modern tech stacks.", icon: "⚡" },
+    { title: "Real-Time Dashboards", desc: "Live data tracking, status updates, and reporting systems that keep your team synced.", icon: "📊" },
+    { title: "Operations Automation", desc: "Replace manual registers and WhatsApp logs with smart, automated digital workflows.", icon: "🔄" }
   ],
 
-  techStack: [
-    "React.js", "JavaScript", "Tailwind CSS", "Supabase", 
-    "PostgreSQL", "Vite", "Git & GitHub", "Cloudflare Pages", "AI Tools"
-  ],
-  
+  techStack: ["React.js", "JavaScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vite", "Git & GitHub", "Cloudflare Pages", "AI Tools"],
   otherSkills: ["MS Excel", "MS Word", "Documentation", "Team Coordination"],
 
   experience: [
@@ -91,11 +74,23 @@ function App() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-blue-500 selection:text-white font-sans">
       
-      {/* NAVBAR */}
+      {/* NAVBAR WITH PHOTO & NAME */}
       <nav className="fixed top-0 w-full bg-[#0a0a0a]/90 backdrop-blur-md z-50 border-b border-white/10">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <span className="font-bold text-2xl tracking-tighter text-blue-400">MI.</span>
           
+          {/* Brand: Pic + Name */}
+          <div className="flex items-center gap-3">
+            <img 
+              src={data.photo} 
+              alt={data.name} 
+              className="w-9 h-9 rounded-full object-cover border-2 border-blue-500/50"
+            />
+            <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+              {data.name}
+            </span>
+          </div>
+          
+          {/* Desktop Menu */}
           <div className="hidden md:flex gap-8 text-sm font-medium text-gray-400">
             <a href="#services" className="hover:text-white transition">Services</a>
             <a href="#projects" className="hover:text-white transition">Projects</a>
@@ -103,9 +98,11 @@ function App() {
             <a href="#contact" className="hover:text-white transition bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Hire Me</a>
           </div>
 
+          {/* Mobile Menu Button */}
           <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-white text-2xl focus:outline-none">☰</button>
         </div>
         
+        {/* Mobile Menu Dropdown */}
         {isMenuOpen && (
           <div className="md:hidden bg-[#0a0a0a] border-b border-white/10 p-4 flex flex-col gap-4 shadow-xl">
             <a href="#services" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Services</a>
@@ -116,7 +113,7 @@ function App() {
         )}
       </nav>
 
-      {/* HERO SECTION (Advertisement Style) */}
+      {/* HERO SECTION */}
       <section className="pt-32 pb-20 px-6 max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between min-h-[90vh] gap-12">
         <div className="flex-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-sm font-medium mb-6 w-fit border border-green-500/20">
@@ -132,7 +129,6 @@ function App() {
             {data.heroSubtitle}
           </p>
 
-          {/* Tech Stack Pills in Hero */}
           <div className="flex flex-wrap gap-2 mb-10">
             {["React.js", "Supabase", "Tailwind", "Cloudflare"].map((tech, i) => (
               <span key={i} className="text-xs font-bold bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full border border-blue-500/20 uppercase tracking-wider">
@@ -151,20 +147,16 @@ function App() {
           </div>
         </div>
         
-        {/* PROFILE PHOTO & TECH GRAPHIC */}
+        {/* Profile Photo (Only, no Tech Graphic) */}
         <div className="relative">
           <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-blue-500/30 shadow-2xl relative z-10">
             <img src={data.photo} alt={data.name} className="w-full h-full object-cover" />
           </div>
-          {/* Tech Background Effect / Graphic */}
-          {data.heroGraphic && (
-            <img src={data.heroGraphic} alt="Tech Graphic" className="absolute -bottom-6 -right-6 w-32 h-32 object-contain opacity-80 z-20" />
-          )}
           <div className="absolute inset-0 bg-blue-500/20 blur-3xl rounded-full -z-10"></div>
         </div>
       </section>
 
-      {/* SERVICES SECTION (What I Build) */}
+      {/* SERVICES SECTION */}
       <section id="services" className="py-24 px-6 border-t border-white/5 bg-[#0f0f0f]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
