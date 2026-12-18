@@ -135,38 +135,60 @@ function App() {
       `}</style>
 
       <nav className="fixed top-0 w-full bg-[#050505]/80 backdrop-blur-xl z-50 border-b border-white/5">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <div className="absolute inset-0 bg-blue-500 rounded-full blur-sm opacity-60"></div>
-              <img src={data.photo} alt={data.name} className="w-9 h-9 rounded-full object-cover border-2 border-white/20 relative z-10" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                {data.brand}
-              </span>
-              <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                {data.name}
-              </span>
-            </div>
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-            <a href="#services" className="hover:text-white transition">Services</a>
-            <a href="#projects" className="hover:text-white transition">Projects</a>
-            <a href="#experience" className="hover:text-white transition">Experience</a>
-            <a href="#contact" className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-full font-semibold transition shadow-lg shadow-blue-500/20">Hire Me</a>
-          </div>
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-white text-2xl">☰</button>
-        </div>
-        {isMenuOpen && (
-          <div className="md:hidden bg-[#050505] border-b border-white/10 p-4 flex flex-col gap-4 shadow-xl">
-            <a href="#services" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Services</a>
-            <a href="#projects" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Projects</a>
-            <a href="#experience" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Experience</a>
-            <a href="#contact" onClick={() => setIsMenuOpen(false)} className="text-blue-400 font-bold mt-2">Hire Me</a>
-          </div>
-        )}
-      </nav>
+  <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    
+    {/* Brand: Photo + Name first, then NizimVertex */}
+    <div className="flex items-center gap-3 group cursor-pointer">
+      <div className="relative">
+        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+        <img src={data.photo} alt={data.name} className="w-9 h-9 rounded-full object-cover border-2 border-white/20 relative z-10" />
+      </div>
+      
+      <div className="flex flex-col leading-none">
+        <span className="font-extrabold text-base md:text-lg tracking-tight bg-gradient-to-r from-white via-blue-200 to-blue-400 bg-clip-text text-transparent">
+          {data.name}
+        </span>
+        <span className="text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent opacity-90">
+          {data.brand}
+        </span>
+      </div>
+    </div>
+
+    {/* Desktop Menu */}
+    <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+      <a href="#services" className="hover:text-white transition relative group">
+        Services
+        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#projects" className="hover:text-white transition relative group">
+        Projects
+        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#experience" className="hover:text-white transition relative group">
+        Experience
+        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#contact" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-5 py-2 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40">
+        Hire Me
+      </a>
+    </div>
+
+    {/* Mobile Menu Button */}
+    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-white text-2xl focus:outline-none">
+      ☰
+    </button>
+  </div>
+  
+  {/* Mobile Menu Dropdown */}
+  {isMenuOpen && (
+    <div className="md:hidden bg-[#050505]/95 backdrop-blur-xl border-b border-white/10 p-4 flex flex-col gap-4 shadow-xl">
+      <a href="#services" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Services</a>
+      <a href="#projects" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Projects</a>
+      <a href="#experience" onClick={() => setIsMenuOpen(false)} className="text-gray-300 hover:text-white font-medium">Experience</a>
+      <a href="#contact" onClick={() => setIsMenuOpen(false)} className="text-blue-400 font-bold mt-2">Hire Me</a>
+    </div>
+  )}
+</nav>
 
       <section className="relative pt-32 pb-20 px-6 max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between min-h-[90vh] gap-12">
         <div className="flex-1">
