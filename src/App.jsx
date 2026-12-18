@@ -12,7 +12,7 @@ const data = {
   whatsapp: "97472194681",
   github: "https://github.com/mdimtishal-creator",
   linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
-  photo: "/profile.jpg", // GitHub public folder mein file ka naam check kar lena
+  photo: "/profile.jpg.png", // GitHub public folder mein file ka naam check kar lena
 
   services: [
     { title: "Custom Web Apps", desc: "End-to-end web applications built for your specific business needs using modern tech stacks.", icon: "⚡" },
