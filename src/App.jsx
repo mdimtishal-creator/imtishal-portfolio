@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 
-// Scroll Reveal Component
 function Reveal({ children, delay = 0 }) {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef(null);
@@ -44,7 +43,7 @@ const data = {
   whatsapp: "97472194681",
   github: "https://github.com/mdimtishal-creator",
   linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
-  photo: "/profile.jpg.png",
+  photo: "/profile.jpg",
 
   services: [
     { title: "Custom Web Apps", desc: "End-to-end web applications built for your specific business needs using React + Supabase.", icon: "⚡" },
@@ -104,6 +103,13 @@ const data = {
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({ name: '', service: 'Custom Web App', message: '' });
+
+  const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+    const text = `Hi Imtishal! 👋%0A%0A*Name:* ${formData.name}%0A*Service Needed:* ${formData.service}%0A*Message:* ${formData.message}`;
+    window.open(`https://wa.me/${data.whatsapp}?text=${text}`, '_blank');
+  };
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth';
@@ -112,7 +118,6 @@ function App() {
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-blue-500 selection:text-white font-sans overflow-x-hidden">
       
-      {/* Custom CSS */}
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -388,63 +393,114 @@ function App() {
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* CONTACT SECTION WITH WHATSAPP FORM */}
       <section id="contact" className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/10 to-transparent -z-10"></div>
-        <div className="max-w-3xl mx-auto text-center">
+        
+        <div className="max-w-3xl mx-auto">
           <Reveal>
-            <h3 className="text-4xl md:text-5xl font-extrabold mb-6">Have an Idea? <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Let's Build It.</span></h3>
-            <p className="text-gray-400 mb-10 text-lg">
-              Currently available for freelance projects, custom web apps, or full-time opportunities in Qatar/Remote.
-            </p>
-          </Reveal>
-          
-          <Reveal delay={150}>
-            <div className="flex flex-col md:flex-row justify-center gap-4">
-              <a href={`https://wa.me/${data.whatsapp}`} target="_blank" rel="noreferrer" className="bg-[#25D366] hover:bg-[#1DA851] text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 hover:-translate-y-1">
-                💬 Chat on WhatsApp
-              </a>
-              <a href={`mailto:${data.email}`} className="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20 hover:-translate-y-1">
-                ✉️ Send an Email
-              </a>
+            <div className="text-center mb-12">
+              <span className="text-blue-400 font-bold text-sm uppercase tracking-widest">Contact</span>
+              <h3 className="text-4xl md:text-5xl font-extrabold mt-2 mb-4">
+                Have an Idea? <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Let's Build It.</span>
+              </h3>
+              <p className="text-gray-400 text-lg">
+                Fill the form below — it will directly open WhatsApp with your message.
+              </p>
             </div>
           </Reveal>
-          
+
+          <Reveal delay={150}>
+            <form onSubmit={handleWhatsAppSubmit} className="glass rounded-2xl p-6 md:p-8 space-y-5">
+              
+              <div>
+                <label className="block text-sm font-bold text-gray-300 mb-2">Your Name</label>
+                <input 
+                  type="text" 
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                  placeholder="Enter your name"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-gray-300 mb-2">What do you need?</label>
+                <select 
+                  value={formData.service}
+                  onChange={(e) => setFormData({...formData, service: e.target.value})}
+                  className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                >
+                  <option>Custom Web App</option>
+                  <option>Real-Time Dashboard</option>
+                  <option>Operations Automation</option>
+                  <option>Landing Page / Portfolio</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-gray-300 mb-2">Project Details</label>
+                <textarea 
+                  required
+                  rows="4"
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                  placeholder="Tell me a bit about your project..."
+                />
+              </div>
+
+              <button 
+                type="submit"
+                className="w-full bg-[#25D366] hover:bg-[#1DA851] text-white font-bold py-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 hover:-translate-y-0.5"
+              >
+                💬 Submit via WhatsApp
+              </button>
+
+              <p className="text-xs text-gray-500 text-center">
+                Your details are not stored. They only go into a WhatsApp message that you send yourself.
+              </p>
+            </form>
+          </Reveal>
+
           <Reveal delay={250}>
-            <div className="mt-12 flex justify-center gap-6">
-              <a href={data.linkedin} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-400 font-medium transition">LinkedIn</a>
+            <div className="mt-10 flex justify-center gap-6 text-sm">
+              <a href={`mailto:${data.email}`} className="text-gray-400 hover:text-blue-400 font-medium transition">✉️ {data.email}</a>
               <a href={data.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-white font-medium transition">GitHub</a>
+              <a href={data.linkedin} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-400 font-medium transition">LinkedIn</a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="py-8 text-center border-t border-white/5 text-gray-600 text-sm bg-[#050505]">
-        <p>© {new Date().getFullYear()} {data.name}. Built with React, Supabase & Tailwind.</p>
-      </footer>
+      {/* FOOTER (DEVELOPER STYLE) */}
+      <footer className="bg-[#030303] border-t border-white/10 pt-16 pb-10 px-6">
+        <div className="max-w-5xl mx-auto text-center">
+          
+          <h4 className="text-2xl font-extrabold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent mb-2">
+            MOHD IMTISHAL
+          </h4>
+          <p className="text-gray-400 text-sm mb-6 italic">
+            "Turning real operational problems into clean, real-time web solutions."
+          </p>
 
-      {/* FLOATING WHATSAPP BUTTON */}
-      <a
-        href={`https://wa.me/${data.whatsapp}?text=Hi%20Imtishal,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.`}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#1DA851] text-white p-4 rounded-full shadow-2xl wa-pulse hover:scale-110 transition-all duration-300 flex items-center justify-center"
-        aria-label="Chat on WhatsApp"
-      >
-        {/* WhatsApp SVG Icon */}
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          fill="currentColor" 
-          className="w-8 h-8"
-        >
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-        </svg>
-      </a>
+          <div className="space-y-1 text-sm text-gray-500 mb-8">
+            <p>Frontend Developer & Real-Time App Builder</p>
+            <p>Doha, Qatar</p>
+            <p className="text-blue-400 font-semibold">📞 +974 72194681</p>
+          </div>
 
-    </div>
-  );
-}
-
-export default App;
+          <div className="flex justify-center gap-4 mb-10">
+            <a href={data.github} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/5 hover:bg-blue-600 border border-white/10 flex items-center justify-center transition text-gray-300 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.58 0-.288-.012-1.243-.018-2.25-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.334-1.756-1.334-1.756-1.09-.745.082-.73.082-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.302 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.814 1.103.814 2.222 0 1.606-.015 2.9-.015 3.293 0 .322.216.698.825.58C20.565 21.795 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href={data.linkedin} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/5 hover:bg-blue-600 border border-white/10 flex items-center justify-center transition text-gray-300 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href={`https://wa.me/${data.whatsapp}`} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/5 hover:bg-[#25D366] border border-white/10 flex items-center justify-center transition text-gray-300 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+            <a href={`mailto:${data.email}`} className="w-12 h-12 rounded-full bg-white/5 hover:bg-blue-600 border border-white/10 flex items-center justify-center transition text-gray-300 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.
