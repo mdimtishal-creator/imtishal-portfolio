@@ -44,7 +44,7 @@ const data = {
   whatsapp: "97472194681",
   github: "https://github.com/mdimtishal-creator",
   linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
-  photo: "/profile.jpg",
+  photo: "/profile.jpg.png",
 
   services: [
     { title: "Custom Web Apps", desc: "End-to-end web applications built for your specific business needs using React + Supabase.", icon: "⚡" },
