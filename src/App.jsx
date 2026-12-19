@@ -47,7 +47,7 @@ const data = {
   linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
   facebook: "https://www.facebook.com/share/1Pjkme5LuP/",
   instagram: "https://www.instagram.com/imtishal____?evlk=eDZsbjI1M2w4N3hz",
-  photo: "/profile.jpg.png",
+  photo: "/profile.png",
 
   services: [
     { title: "Custom Web Apps", desc: "End-to-end web applications built for your specific business needs using React + Supabase.", icon: "⚡" },
