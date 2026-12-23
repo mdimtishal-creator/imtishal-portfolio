@@ -1,3 +1,4 @@
+import QRManager from './QRManager';
 import { useState, useEffect, useRef } from 'react';
 
 function Reveal({ children, delay = 0 }) {
