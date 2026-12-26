@@ -1,0 +1,20 @@
+export const brand = {
+  name: "NizimVertex",
+  tagline: "Premium Digital Experiences & Development Studio",
+  heroTitle: "We Build Digital Experiences That Move Business Forward.",
+  heroSubtitle: "From premium websites to smart QR solutions and custom web apps — NizimVertex turns ideas into fast, elegant, real-world digital products.",
+  founder: "Mohd Imtishal",
+  location: "Doha, Qatar · India",
+  email: "nizimvertex@gmail.com",
+  whatsappIndia: "918318284984",
+  whatsappQatar: "97472194681",
+  domain: "https://nizimvertex.com",
+  photo: "/profile.png",
+  favicon: "/fevicon.png",
+  socials: {
+    github: "https://github.com/mdimtishal-creator",
+    linkedin: "https://linkedin.com/in/mohd-imtishal-undefined-911913392",
+    instagram: "https://www.instagram.com/imtishal____",
+    facebook: "https://www.facebook.com/share/1Pjkme5LuP/",
+  },
+};
